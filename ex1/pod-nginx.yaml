@@ -1,0 +1,13 @@
+# TODO : compléter ce manifeste pour créer un Pod nginx
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx-pod
+  # TODO : ajouter le label  app: nginx
+spec:
+  containers:
+    - name: nginx
+      image: nginx:1.27-alpine
+      # TODO : déclarer le port 80 du conteneur
+      # TODO : ajouter des requests (cpu: 50m, memory: 32Mi)
+      #        et des limits   (cpu: 100m, memory: 64Mi)

@@ -1,0 +1,24 @@
+# TODO : compléter les deux objets (séparés par ---)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis
+  labels:
+    app: redis
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: redis
+  template:
+    metadata:
+      labels:
+        app: redis
+    spec:
+      containers:
+        - name: redis
+          image: redis:7-alpine
+          # TODO : port 6379
+---
+# TODO : écrire un Service de type ClusterIP nommé « redis »
+#        qui expose le port 6379 des Pods portant le label app: redis

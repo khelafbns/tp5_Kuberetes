@@ -1,0 +1,14 @@
+# TODO : compléter ce manifeste pour lancer l'application « visites » dans un Pod
+apiVersion: v1
+kind: Pod
+metadata:
+  name: visites-pod
+  labels:
+    app: visites
+spec:
+  containers:
+    - name: web
+      image: visites:v1
+      # TODO : l'image est locale (chargée dans le cluster) : ne jamais essayer de la télécharger
+      #        (imagePullPolicy)
+      # TODO : déclarer le port 5000 du conteneur

@@ -1,0 +1,28 @@
+# TODO : compléter ce Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: visites
+  labels:
+    app: visites
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      # TODO : sélectionner les Pods portant le label app: visites
+  template:
+    metadata:
+      labels:
+        # TODO : mêmes labels que ceux du selector
+    spec:
+      containers:
+        - name: web
+          image: visites:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          # TODO : readinessProbe  -> GET /health sur le port 5000
+          #        (initialDelaySeconds: 2, periodSeconds: 3)
+          # TODO : livenessProbe   -> GET /health sur le port 5000
+          #        (initialDelaySeconds: 5, periodSeconds: 5, failureThreshold: 3)
+          # TODO : requests (cpu: 50m, memory: 64Mi) et limits (cpu: 200m, memory: 128Mi)

@@ -1,0 +1,16 @@
+# Pod de démonstration : consomme un ConfigMap (variables d'environnement)
+# et un Secret (fichiers montés dans /etc/secret)
+apiVersion: v1
+kind: Pod
+metadata:
+  name: demo
+spec:
+  containers:
+    - name: demo
+      image: busybox:1.36
+      command: ["sh", "-c", "sleep 3600"]
+      # TODO : injecter TOUTES les clés du ConfigMap « demo-config » comme variables d'environnement
+      #        (envFrom / configMapRef)
+      # TODO : monter le Secret « demo-secret » en lecture seule dans /etc/secret
+      #        (volumeMounts)
+  # TODO : déclarer le volume correspondant (volumes / secret / secretName)
